@@ -1,5 +1,5 @@
 import { secsOf } from '../core.js';
-import { sb, state, me, route, esc, run, toast, pageHead, avatar, nameOf, sectionChip, roleChips, render, $, $$, loadShared, discordAvatar, getTheme, setTheme, PALETTES, getPalette, setPalette, uploadAvatar, removeOldAvatar } from '../core.js';
+import { sb, state, me, route, esc, run, toast, pageHead, avatar, nameOf, sectionChip, roleChips, render, $, $$, loadShared, discordAvatar, getTheme, setTheme, PALETTES, paletteStrip, getPalette, setPalette, uploadAvatar, removeOldAvatar } from '../core.js';
 import { calendarsFor, LINK_DISCORD_TAKEN } from '../logic.js';
 
 // 頭像：裁成正方形、縮成小圖，上傳到 Storage「avatars」，profiles.avatar_url 只記網址
@@ -78,8 +78,9 @@ route('/me', async () => {
 
     <section class="card"><h2>外觀</h2>
       <div class="theme-pick" role="group" aria-label="外觀">${[['system', '跟隨系統', 'auto'], ['light', '淺色', 'light'], ['dark', '深色', 'dark']].map(([k, l, sw]) => `<button data-theme-pick="${k}" aria-pressed="${getTheme() === k}"><span class="sw sw-${sw}"><i></i><i></i></span>${l}</button>`).join('')}</div>
-      ${PALETTES.map(([g, list]) => `<h3 class="pal-group">${g}</h3><div class="pal-pick" role="radiogroup" aria-label="${g}">${list.map(([k, l, c]) => `<label><span class="strip"><i style="background:${c.k === '0%' ? '#313338' : c.t}"></i><i style="background:${c.a}"></i><i style="background:${c.al}"></i><i style="background:${c.b}"></i></span><span class="row">${l}<input type="radio" name="palette" value="${k}"${getPalette() === k ? ' checked' : ''}></span></label>`).join('')}</div>`).join('')}
-      <p class="small muted" style="margin-top:10px">只影響這台裝置。「跟隨系統」會照手機或電腦的深色模式自動切換；配色深淺色都能用。</p>
+      <h3 class="pal-title">色系</h3><p class="small muted">點了立刻套用，存在這台裝置。</p>
+      ${PALETTES.map(([g, list]) => `<details class="pal-group"${list.some(([k]) => k === getPalette()) ? ' open' : ''}><summary>${g}</summary><div class="pal-pick" role="radiogroup" aria-label="${g}">${list.map(([k, l, c]) => `<label><span class="row"><span class="strip">${paletteStrip(c).map((x) => `<i style="background:${x}"></i>`).join('')}</span><input type="radio" name="palette" value="${k}"${getPalette() === k ? ' checked' : ''}></span>${l}</label>`).join('')}</div></details>`).join('')}
+      <p class="small muted" style="margin-top:10px">只影響這台裝置。「跟隨系統」會照手機或電腦的深色模式自動切換；色系深淺色都能用。</p>
     </section>
 
     <section class="card"><h2>登入方式</h2>
