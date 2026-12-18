@@ -136,6 +136,42 @@ export function setTheme(t) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { if (color) { m.content = color; } else m.content = m.media.includes('light') ? '#f7f5f2' : '#313338'; });
 }
 
+// ---------- 配色：在「我的設定 → 外觀」選，存在這台裝置；空白＝原本的天藍 ----------
+// a＝深色模式主色（淺），al＝淺色模式主色（深），b＝第二色（印章），t＝底色微調用的色調，k＝底色微調比例
+export const PALETTES = [
+  ['柔和', [
+    ['', '天藍（原本）', { a: '#9ac5e5', al: '#3f7aa3', b: '#c98c9a', t: '#313338', k: '0%' }],
+    ['violet', '紫羅蘭', { a: '#b9a4e8', al: '#6b4fb3', b: '#e0a3c8', t: '#7a5fc9', k: '8%' }],
+    ['mist', '霧藍', { a: '#a9bfd6', al: '#4d6a8a', b: '#c9b8a6', t: '#6a87a8', k: '8%' }],
+    ['mint', '薄荷海鹽', { a: '#93d8c2', al: '#2a8a70', b: '#9ac5e5', t: '#4fb19d', k: '8%' }],
+    ['lake', '湖水綠', { a: '#7fcfd4', al: '#1f7f86', b: '#edce7a', t: '#2f9aa1', k: '8%' }],
+    ['lilac', '丁香灰紫', { a: '#c4b2cf', al: '#74608a', b: '#a9bfd6', t: '#8a7a96', k: '8%' }],
+    ['rose', '玫瑰', { a: '#e3a6b5', al: '#a3566a', b: '#edce7a', t: '#c98c9a', k: '8%' }],
+  ]],
+  ['撞色', [
+    ['berry', '莓果檸檬', { a: '#ec9cbc', al: '#b0406e', b: '#f0d65a', t: '#c04a7a', k: '10%' }],
+    ['navy', '海軍與橘', { a: '#f2a66a', al: '#2a4677', b: '#e8833a', t: '#2a4677', k: '16%' }],
+    ['forest', '森林與莓', { a: '#8fc79a', al: '#2f6e3e', b: '#d9668a', t: '#3b7a4a', k: '12%' }],
+    ['grape', '葡萄與奶油', { a: '#c7a3e0', al: '#6a3d8f', b: '#f1e2b8', t: '#6a3d8f', k: '12%' }],
+  ]],
+  ['中性色', [
+    ['mono', '黑白', { a: '#e6e6e6', al: '#1f1f1f', b: '#9a9a9a', t: '#808080', k: '10%' }],
+    ['silver', '銀灰', { a: '#c8ced6', al: '#59616b', b: '#9aa3ad', t: '#9aa3ad', k: '8%' }],
+    ['cocoa', '可可棕', { a: '#d4b08c', al: '#7a5234', b: '#c98c9a', t: '#8a5a3a', k: '10%' }],
+    ['oat', '燕麥色', { a: '#ddd0b4', al: '#8a7350', b: '#b8c4a0', t: '#b8a27a', k: '10%' }],
+    ['graphite', '石墨灰', { a: '#aab4be', al: '#3d454e', b: '#7f8a95', t: '#3d454e', k: '12%' }],
+  ]],
+];
+export function getPalette() { try { return localStorage.getItem('hx-palette') || ''; } catch { return ''; } }
+export function setPalette(key) {
+  const c = PALETTES.flatMap(([, list]) => list).find(([k]) => k === key)?.[2];
+  const css = key && c ? `--pa:${c.a};--pa-l:${c.al};--pb:${c.b};--pt:${c.t};--pk:${c.k}` : '';
+  try { if (css) { localStorage.setItem('hx-palette', key); localStorage.setItem('hx-palette-css', css); } else { localStorage.removeItem('hx-palette'); localStorage.removeItem('hx-palette-css'); } } catch { }
+  const root = document.documentElement;
+  ['--pa', '--pa-l', '--pb', '--pt', '--pk'].forEach((v) => root.style.removeProperty(v));
+  if (css) { root.style.cssText += ';' + css; root.dataset.palette = key; } else delete root.dataset.palette;
+}
+
 // ---------- 通知 ----------
 export function toast(msg, kind = '') {
   const t = $('#toast'); t.textContent = msg; t.className = `toast ${kind}`; t.hidden = false;
