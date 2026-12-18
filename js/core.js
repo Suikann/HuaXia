@@ -139,14 +139,18 @@ export function setTheme(t) {
 // ---------- 配色：在「我的設定 → 外觀」選，存在這台裝置；空白＝原本的天藍 ----------
 // a＝深色模式主色（淺），al＝淺色模式主色（深），b＝第二色（印章），t＝底色微調用的色調，k＝底色微調比例
 export const PALETTES = [
-  ['柔和', [
-    ['', '天藍（原本）', { a: '#9ac5e5', al: '#3f7aa3', b: '#c98c9a', t: '#313338', k: '0%' }],
-    ['violet', '紫羅蘭', { a: '#b9a4e8', al: '#6b4fb3', b: '#e0a3c8', t: '#7a5fc9', k: '8%' }],
+  ['冷色', [
+    ['', '天藍（原本）', { a: '#9ac5e5', al: '#3f7aa3', b: '#c98c9a', t: '#4a6f8a', k: '0%' }],
+    ['violet', '紫羅蘭遐想', { a: '#b9a4e8', al: '#6b4fb3', b: '#e0a3c8', t: '#7a5fc9', k: '8%' }],
     ['mist', '霧藍', { a: '#a9bfd6', al: '#4d6a8a', b: '#c9b8a6', t: '#6a87a8', k: '8%' }],
     ['mint', '薄荷海鹽', { a: '#93d8c2', al: '#2a8a70', b: '#9ac5e5', t: '#4fb19d', k: '8%' }],
     ['lake', '湖水綠', { a: '#7fcfd4', al: '#1f7f86', b: '#edce7a', t: '#2f9aa1', k: '8%' }],
     ['lilac', '丁香灰紫', { a: '#c4b2cf', al: '#74608a', b: '#a9bfd6', t: '#8a7a96', k: '8%' }],
+  ]],
+  ['暖色', [
     ['rose', '玫瑰', { a: '#e3a6b5', al: '#a3566a', b: '#edce7a', t: '#c98c9a', k: '8%' }],
+    ['coral', '珊瑚', { a: '#f0a58f', al: '#b0533a', b: '#edce7a', t: '#c0654a', k: '8%' }],
+    ['amber', '琥珀金', { a: '#edce7a', al: '#8f6d12', b: '#c98c9a', t: '#b08a3a', k: '8%' }],
   ]],
   ['撞色', [
     ['berry', '莓果檸檬', { a: '#ec9cbc', al: '#b0406e', b: '#f0d65a', t: '#c04a7a', k: '10%' }],
@@ -157,11 +161,18 @@ export const PALETTES = [
   ['中性色', [
     ['mono', '黑白', { a: '#e6e6e6', al: '#1f1f1f', b: '#9a9a9a', t: '#808080', k: '10%' }],
     ['silver', '銀灰', { a: '#c8ced6', al: '#59616b', b: '#9aa3ad', t: '#9aa3ad', k: '8%' }],
+    ['inklilac', '黑與丁香紫', { a: '#c9b3d9', al: '#2b2730', b: '#b49ac6', t: '#4a3f55', k: '10%' }],
+    ['pearl', '珍珠白', { a: '#ece6dc', al: '#5f5a66', b: '#d9c9b0', t: '#b8b0c4', k: '6%' }],
     ['cocoa', '可可棕', { a: '#d4b08c', al: '#7a5234', b: '#c98c9a', t: '#8a5a3a', k: '10%' }],
     ['oat', '燕麥色', { a: '#ddd0b4', al: '#8a7350', b: '#b8c4a0', t: '#b8a27a', k: '10%' }],
+    ['lime', '石灰色', { a: '#cfd2cc', al: '#5a5f58', b: '#a8ad9f', t: '#8a8f86', k: '8%' }],
     ['graphite', '石墨灰', { a: '#aab4be', al: '#3d454e', b: '#7f8a95', t: '#3d454e', k: '12%' }],
+    ['taupe', '灰褐色', { a: '#cdb8b0', al: '#6e5a55', b: '#b39a92', t: '#7a6560', k: '10%' }],
+    ['porcelain', '瓷白', { a: '#e3e9ec', al: '#4f6670', b: '#9fb7b3', t: '#a9bcc4', k: '6%' }],
   ]],
 ];
+// 色票：由深到淺的細條紋
+export const paletteStrip = (c) => [`color-mix(in srgb, ${c.al} 55%, #111)`, c.al, c.t, c.b, c.a, `color-mix(in srgb, ${c.a} 55%, #fff)`, `color-mix(in srgb, ${c.a} 25%, #fff)`, `color-mix(in srgb, ${c.t} 6%, #fbfbfb)`];
 export function getPalette() { try { return localStorage.getItem('hx-palette') || ''; } catch { return ''; } }
 export function setPalette(key) {
   const c = PALETTES.flatMap(([, list]) => list).find(([k]) => k === key)?.[2];
