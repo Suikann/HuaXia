@@ -43,20 +43,20 @@
 
 /* 配色（「我的設定 → 外觀」選；html 的 data-palette，顏色由 js/core.js 的 PALETTES 放在 --pa 等變數）：只換主色、印章色和底色的色調，出席／缺席等狀態色和各組顏色不動 */
 :root[data-palette] {
-  --bg: color-mix(in srgb, var(--pt) var(--pk), #313338); --surface: color-mix(in srgb, var(--pt) var(--pk), #2b2d31);
-  --sunk: color-mix(in srgb, var(--pt) var(--pk), #1e1f22); --line: color-mix(in srgb, var(--pt) calc(var(--pk) * 1.5), #3f4147);
-  --hero: var(--surface); --accent: var(--pa); --accent-ink: #1e1f22; --soft: color-mix(in srgb, var(--pa) 18%, var(--surface));
+  --bg: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.6), 30%), #27282c); --surface: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.2), 26%), #222326);
+  --sunk: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 1.8), 22%), #18191b); --line: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 4), 45%), #3a3c41);
+  --hero: var(--surface); --accent: var(--pa); --accent-ink: #1e1f22; --soft: color-mix(in srgb, var(--pa) 24%, var(--surface));
   --seal: var(--pb); --fill: var(--pa); --fill-ink: #1e1f22; }
 @media (prefers-color-scheme: light) { :root[data-palette]:not([data-theme="dark"]) {
-  --bg: color-mix(in srgb, var(--pt) var(--pk), #f7f5f2); --surface: color-mix(in srgb, var(--pt) calc(var(--pk) / 4), #ffffff);
-  --sunk: color-mix(in srgb, var(--pt) var(--pk), #f1ede8); --line: color-mix(in srgb, var(--pt) calc(var(--pk) * 1.5), #e6e1db);
-  --hero: var(--surface); --accent: var(--pa-l); --accent-ink: #ffffff; --soft: color-mix(in srgb, var(--pa-l) 12%, #ffffff);
-  --seal: var(--pb); --fill: color-mix(in srgb, var(--pa) 70%, #ffffff); --fill-ink: color-mix(in srgb, var(--pa-l) 60%, #000000); } }
+  --bg: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.2), 24%), #f7f5f2); --surface: color-mix(in srgb, var(--pt) calc(var(--pk) * .5), #ffffff);
+  --sunk: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.2), 24%), #f1ede8); --line: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 3.5), 36%), #e6e1db);
+  --hero: var(--surface); --accent: var(--pa-l); --accent-ink: #ffffff; --soft: color-mix(in srgb, var(--pa-l) 16%, #ffffff);
+  --seal: var(--pb); --fill: var(--pa-l); --fill-ink: #ffffff; } }
 :root[data-palette][data-theme="light"] {
-  --bg: color-mix(in srgb, var(--pt) var(--pk), #f7f5f2); --surface: color-mix(in srgb, var(--pt) calc(var(--pk) / 4), #ffffff);
-  --sunk: color-mix(in srgb, var(--pt) var(--pk), #f1ede8); --line: color-mix(in srgb, var(--pt) calc(var(--pk) * 1.5), #e6e1db);
-  --hero: var(--surface); --accent: var(--pa-l); --accent-ink: #ffffff; --soft: color-mix(in srgb, var(--pa-l) 12%, #ffffff);
-  --seal: var(--pb); --fill: color-mix(in srgb, var(--pa) 70%, #ffffff); --fill-ink: color-mix(in srgb, var(--pa-l) 60%, #000000); }
+  --bg: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.2), 24%), #f7f5f2); --surface: color-mix(in srgb, var(--pt) calc(var(--pk) * .5), #ffffff);
+  --sunk: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 2.2), 24%), #f1ede8); --line: color-mix(in srgb, var(--pt) min(calc(var(--pk) * 3.5), 36%), #e6e1db);
+  --hero: var(--surface); --accent: var(--pa-l); --accent-ink: #ffffff; --soft: color-mix(in srgb, var(--pa-l) 16%, #ffffff);
+  --seal: var(--pb); --fill: var(--pa-l); --fill-ink: #ffffff; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
